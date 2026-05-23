@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Bharatsaless</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --cream-dark: #ede7d9;
+      --green-deep: #1e4034;
+      --green-mid: #2d5a45;
+      --green-accent: #3a7a5a;
+      --green-light: #4e9a73;
+      --text-dark: #1a2e22;
+      --text-muted: #5a6e62;
+      --border: #d4c9b5;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--text-dark);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--text-dark);
+      text-decoration: none;
+    }
+    .logo span { color: var(--green-accent); }
+
+    .nav-badge {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--cream-dark);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 12px;
+    }
+
+    /* HERO STRIP */
+    .page-header {
+      background: var(--green-deep);
+      color: #fff;
+      padding: 56px 48px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 260px; height: 260px;
+      background: radial-gradient(circle, rgba(78,154,115,0.25) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .page-header .label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green-light);
+      margin-bottom: 14px;
+    }
+
+    .page-header h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .page-header p {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.92rem;
+      max-width: 540px;
+    }
+
+    .page-header .dates {
+      margin-top: 20px;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .page-header .dates span {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+    }
+    .page-header .dates strong { color: rgba(255,255,255,0.85); }
+
+    /* LAYOUT */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    /* SECTION */
+    .section {
+      margin-bottom: 44px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section:last-of-type { border-bottom: none; }
+
+    .section-number {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green-accent);
+      margin-bottom: 8px;
+    }
+
+    .section h2 {
+      font-family: 'Lora', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--green-deep);
+      margin-bottom: 14px;
+    }
+
+    .section p {
+      color: #3d5048;
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+    .section p:last-child { margin-bottom: 0; }
+
+    ul.policy-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0;
+    }
+    ul.policy-list li {
+      padding: 7px 0 7px 22px;
+      position: relative;
+      color: #3d5048;
+      font-size: 0.94rem;
+    }
+    ul.policy-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--green-accent);
+      font-size: 0.85rem;
+    }
+
+    /* HIGHLIGHT BOX */
+    .highlight {
+      background: var(--green-deep);
+      color: #fff;
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 28px 0;
+    }
+    .highlight p {
+      color: rgba(255,255,255,0.82) !important;
+      font-size: 0.9rem !important;
+      margin: 0 !important;
+    }
+    .highlight strong { color: #fff; }
+
+    /* CONTACT CARD */
+    .contact-card {
+      background: var(--cream-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-top: 8px;
+    }
+    .contact-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .contact-card a {
+      color: var(--green-accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .contact-card a:hover { text-decoration: underline; }
+
+    /* FOOTER */
+    footer {
+      background: var(--green-deep);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 0.82rem;
+    }
+    footer strong { color: rgba(255,255,255,0.8); }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 20px; }
+      .page-header { padding: 40px 20px 36px; }
+      .container { padding: 40px 20px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="logo" href="#">Bharat<span>saless</span></a>
+    <span class="nav-badge">🌿 Made for Indian retail</span>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="label">Legal · Privacy</div>
+    <h1>Privacy Policy</h1>
+    <p>How Bharatsaless collects, uses, and protects your information when you use our app and services.</p>
+    <div class="dates">
+      <span><strong>Effective:</strong> 23 May 2025</span>
+      <span><strong>Last updated:</strong> 23 May 2025</span>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="container">
+
+    <div class="section">
+      <div class="section-number">01</div>
+      <h2>About This Policy</h2>
+      <p>Bharatsaless ("we", "our", or "us") operates a retail management application designed for Indian businesses including kirana stores, food carts, cosmetic shops, and garment retailers.</p>
+      <p>This Privacy Policy explains what information we collect, why we collect it, and how we use it. By using our application, you agree to the practices described here.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-number">02</div>
+      <h2>Information We Collect</h2>
+      <p>We collect only the minimum information necessary to provide our services:</p>
+      <ul class="policy-list">
+        <li><strong>Account information</strong> — your name, business name, email address, and phone number when you register.</li>
+        <li><strong>Business data</strong> — inventory items, product names, prices, and sales transactions that you enter into the app.</li>
+        <li><strong>Device information</strong> — device type, operating system version, and app version for troubleshooting and support.</li>
+        <li><strong>Usage data</strong> — basic app usage statistics to improve the product experience.</li>
+      </ul>
+      <div class="highlight">
+        <p><strong>We do not collect</strong> any sensitive personal information such as financial credentials, government IDs, or payment card details. We do not track your location.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number">03</div>
+      <h2>How We Use Your Information</h2>
+      <p>The information we collect is used solely to:</p>
+      <ul class="policy-list">
+        <li>Provide, operate, and maintain the Bharatsaless application.</li>
+        <li>Sync your business data securely across your devices.</li>
+        <li>Send important service updates, security alerts, and support messages.</li>
+        <li>Improve and debug our application features.</li>
+        <li>Respond to your support requests or queries.</li>
+      </ul>
+      <p>We do <strong>not</strong> sell, rent, or trade your personal information to any third party for marketing or advertising purposes.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-number">04</div>
+      <h2>Data Storage & Security</h2>
+      <p>Your data is stored securely on cloud servers. We use industry-standard encryption (HTTPS/TLS) for all data transmitted between your device and our servers.</p>
+      <p>Access to user data within our team is strictly limited to personnel who need it to operate and maintain our services.</p>
+      <p>The app is designed to work offline — local data stays on your device until a sync occurs. You remain in control of your shop's data at all times.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-number">05</div>
+      <h2>Data Sharing</h2>
+      <p>We do not share your personal or business data with third parties except in the following limited cases:</p>
+      <ul class="policy-list">
+        <li><strong>Service providers</strong> — trusted vendors (e.g. cloud hosting, analytics) who help us operate our service and are bound by confidentiality agreements.</li>
+        <li><strong>Legal requirements</strong> — if required by law or a valid government order.</li>
+        <li><strong>Business transfer</strong> — in the unlikely event of a merger or acquisition, with appropriate notice to you.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-number">06</div>
+      <h2>Your Rights</h2>
+      <p>You have the right to:</p>
+      <ul class="policy-list">
+        <li>Access the personal data we hold about you.</li>
+        <li>Request correction of inaccurate information.</li>
+        <li>Request deletion of your account and associated data.</li>
+        <li>Withdraw consent at any time by discontinuing use of the app.</li>
+      </ul>
+      <p>To exercise any of these rights, contact us using the details below. We will respond within 30 days.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-number">07</div>
+      <h2>Children's Privacy</h2>
+      <p>Bharatsaless is a business tool intended for users aged 18 and above. We do not knowingly collect any personal information from children under 18. If you believe a minor has provided us with personal data, please contact us immediately so we can delete it.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-number">08</div>
+      <h2>Changes to This Policy</h2>
+      <p>As Bharatsaless grows, we may update this Privacy Policy. When we do, we will update the "Last updated" date at the top of this page and notify you via the app or email if the changes are significant.</p>
+      <p>Continued use of the application after any update constitutes your acceptance of the revised policy.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-number">09</div>
+      <h2>Contact Us</h2>
+      <p>If you have any questions, concerns, or requests regarding this Privacy Policy, please reach out to us:</p>
+      <div class="contact-card">
+        <p><strong>Bharatsaless</strong></p>
+        <p>Email: <a href="mailto:support@bharatsaless.com">support@bharatsaless.com</a></p>
+        <p>India · Made for Indian retail 🌿</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2025 <strong>Bharatsaless</strong>. All rights reserved. &nbsp;·&nbsp; Your shop, always in control.</p>
+  </footer>
+
+</body>
+</html>

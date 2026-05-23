@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bharatsaless — Smart Retail Management for India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1A1A14; --ink2:#4A4A3A; --ink3:#8A8A78;
+  --paper:#F7F5EE; --cream:#FFFDF7;
+  --green:#2D6A4F; --green-l:#3A7D5C; --green-xl:#EBF5EF;
+  --amber:#C97B00; --amber-l:#FEF3C7;
+  --red:#C92A2A; --red-l:#FFE8E8;
+  --border:rgba(26,26,20,0.10); --border2:rgba(26,26,20,0.18);
+  --r:14px; --rs:8px;
+  --shadow:0 2px 12px rgba(26,26,20,0.08);
+  --shadow-lg:0 8px 40px rgba(26,26,20,0.14);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.15;font-weight:600}
+h1{font-size:clamp(2.4rem,5vw,4rem);letter-spacing:-0.02em}
+h2{font-size:clamp(1.8rem,3vw,2.8rem);letter-spacing:-0.01em}
+h3{font-size:1.1rem;font-weight:600}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.section{padding:80px 0}
+.eyebrow{display:inline-block;font-size:12px;font-weight:600;color:var(--green);letter-spacing:0.6px;text-transform:uppercase;margin-bottom:10px}
+.section-intro{text-align:center;max-width:600px;margin:0 auto 56px}
+.section-intro p{color:var(--ink2);font-size:1.05rem;margin-top:12px}
+.fade-up{opacity:0;transform:translateY(20px);transition:opacity 0.5s ease,transform 0.5s ease}
+.fade-up.visible{opacity:1;transform:none}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(247,245,238,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700;color:var(--green);letter-spacing:-0.02em}
+.nav-brand span{color:var(--amber)}
+.nav-links{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:500;color:var(--ink2)}
+.nav-links a:hover{color:var(--green)}
+.nav-cta{background:var(--green);color:#fff;padding:8px 20px;border-radius:var(--rs);font-size:14px;font-weight:500;transition:all 0.15s}
+.nav-cta:hover{background:#245A40;transform:translateY(-1px)}
+
+/* HERO */
+.hero{padding:80px 0 60px;background:var(--cream);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-120px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(45,106,79,0.08) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-80px;left:-60px;width:350px;height:350px;background:radial-gradient(circle,rgba(201,123,0,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--green-xl);color:var(--green);font-size:13px;font-weight:500;padding:5px 14px;border-radius:99px;margin-bottom:20px;border:1px solid rgba(45,106,79,0.2)}
+.hero h1{margin-bottom:18px}
+.hero h1 em{font-style:italic;color:var(--green)}
+.hero-sub{font-size:1.1rem;color:var(--ink2);margin-bottom:32px;line-height:1.65}
+.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-primary{background:var(--green);color:#fff;padding:14px 28px;border-radius:var(--rs);font-size:15px;font-weight:600;border:none;cursor:pointer;transition:all 0.15s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:#245A40;transform:translateY(-2px);box-shadow:0 6px 20px rgba(45,106,79,0.3)}
+.btn-ghost{border:1.5px solid var(--border2);color:var(--ink);padding:13px 24px;border-radius:var(--rs);font-size:15px;font-weight:500;cursor:pointer;background:none;transition:all 0.15s}
+.btn-ghost:hover{background:var(--paper);border-color:var(--ink3)}
+.hero-note{font-size:12px;color:var(--ink3);margin-top:12px}
+
+/* HERO LIVE DEMO */
+.hero-demo{background:var(--cream);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-lg);overflow:hidden}
+.demo-bar{background:var(--green);padding:10px 16px;display:flex;align-items:center;gap:8px}
+.demo-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.3)}
+.demo-title{font-size:12px;font-weight:500;color:rgba(255,255,255,0.8);margin-left:4px;font-family:'Fraunces',serif;font-style:italic}
+.demo-body{padding:16px}
+.demo-search-row{display:flex;gap:8px;margin-bottom:12px}
+.demo-inp-wrap{position:relative;flex:1}
+.demo-inp{width:100%;border:1.5px solid var(--border2);border-radius:var(--rs);padding:10px 12px;font-size:13px;font-family:'DM Sans',sans-serif;background:#fff;outline:none;color:var(--ink);transition:border-color 0.15s}
+.demo-inp:focus{border-color:var(--green)}
+.demo-add-btn{background:var(--green);color:#fff;border:none;border-radius:var(--rs);padding:0 16px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.15s}
+.demo-add-btn:hover{background:#245A40}
+.demo-cart{min-height:140px}
+.cart-empty-msg{text-align:center;padding:30px 0;color:var(--ink3);font-size:13px}
+.cart-empty-msg .icon{font-size:28px;display:block;margin-bottom:8px;opacity:0.4}
+.cart-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--rs);background:#F9F8F3;margin-bottom:6px;animation:slideIn 0.2s ease}
+@keyframes slideIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.ci-name{flex:1;font-size:13px;font-weight:500}
+.ci-price{font-family:'DM Mono',monospace;font-size:12px;color:var(--ink2)}
+.ci-qty{display:flex;align-items:center;gap:4px}
+.ci-btn{width:22px;height:22px;border-radius:5px;border:1px solid var(--border2);background:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink);transition:all 0.1s}
+.ci-btn:hover{background:var(--green-xl);border-color:var(--green);color:var(--green)}
+.ci-n{font-size:12px;font-weight:600;width:18px;text-align:center}
+.ci-rm{background:none;border:none;color:var(--ink3);font-size:16px;cursor:pointer;padding:0 2px;line-height:1}
+.ci-rm:hover{color:var(--red)}
+.demo-total{border-top:1px solid var(--border);margin-top:10px;padding-top:12px;display:flex;align-items:center;justify-content:space-between}
+.total-lbl{font-size:12px;color:var(--ink2);font-weight:500}
+.total-amt{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:600;color:var(--ink)}
+.pay-btns{display:flex;gap:8px;margin-top:10px}
+.pay-btn{flex:1;padding:9px;border-radius:var(--rs);font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid var(--border2);background:none;font-family:'DM Sans',sans-serif;transition:all 0.12s}
+.pay-upi{background:var(--green-xl);border-color:rgba(45,106,79,0.25);color:var(--green)}
+.pay-upi:hover{background:#d4ede0}
+.pay-cash{background:#f0f9f0;border-color:rgba(45,106,79,0.15);color:#1A5C34}
+.pay-cash:hover{background:#dbeedd}
+.sugg-box{position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid var(--green);border-radius:var(--rs);z-index:10;box-shadow:var(--shadow);margin-top:2px;overflow:hidden}
+.sugg-item{padding:9px 12px;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);transition:background 0.1s}
+.sugg-item:last-child{border-bottom:none}
+.sugg-item:hover{background:var(--green-xl)}
+.sugg-name{font-weight:500}
+.sugg-price{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink3)}
+.sale-success{text-align:center;padding:20px;animation:fadeInScale 0.3s ease}
+@keyframes fadeInScale{from{opacity:0;transform:scale(0.97)}to{opacity:1;transform:none}}
+.success-ring{width:48px;height:48px;background:#DCF3E8;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.success-title{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--ink);margin-bottom:4px}
+.success-sub{font-size:12px;color:var(--ink3);margin-bottom:12px}
+.new-sale-btn{background:var(--green);color:#fff;border:none;border-radius:var(--rs);padding:8px 20px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* LOGOS BAR */
+.logos-bar{background:var(--cream);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:18px 0}
+.logos-inner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.logo-item{padding:6px 22px;font-size:13px;font-weight:500;color:var(--ink3);border-right:1px solid var(--border);display:flex;align-items:center;gap:6px}
+.logo-item:last-child{border-right:none}
+.logo-item span{font-size:15px}
+
+/* ANIMATED POS SECTION */
+.pos-section{background:var(--ink);padding:100px 0;position:relative;overflow:hidden}
+.pos-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(45,106,79,0.15) 0%,transparent 60%);pointer-events:none}
+.pos-section::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(201,123,0,0.08) 0%,transparent 60%);pointer-events:none}
+.pos-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.pos-text h2{color:#fff;margin-bottom:16px}
+.pos-text h2 em{font-style:italic;color:rgba(255,255,255,0.5)}
+.pos-text p{color:rgba(255,255,255,0.65);font-size:1.05rem;line-height:1.7;margin-bottom:28px}
+.pos-feature-list{display:flex;flex-direction:column;gap:12px}
+.pos-feat{display:flex;align-items:flex-start;gap:10px;color:rgba(255,255,255,0.75);font-size:14px}
+.pos-feat-dot{width:6px;height:6px;border-radius:50%;background:var(--green-l);flex-shrink:0;margin-top:7px}
+
+/* PHONE MOCKUP */
+.phone-wrap{display:flex;justify-content:center;align-items:center}
+.phone{
+  width:300px;
+  background:#111;
+  border-radius:44px;
+  padding:10px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.6),0 0 0 1px rgba(255,255,255,0.06);
+  position:relative;
+}
+.phone-notch{width:90px;height:26px;background:#111;border-radius:0 0 16px 16px;position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:10}
+.phone-screen{
+  background:#F2EEF8;
+  border-radius:36px;
+  overflow:hidden;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Header */
+.ps-header{background:#fff;padding:44px 16px 10px;border-bottom:1px solid rgba(0,0,0,0.05);flex-shrink:0}
+.ps-brand{display:flex;align-items:center;gap:8px}
+.ps-brand-icon{width:28px;height:28px;background:#6B3FA0;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ps-brand-icon svg{width:14px;height:14px}
+.ps-brand-name{font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:#1A1A14;flex:1}
+.ps-brand-bell{width:28px;height:28px;background:#F2EEF8;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ps-tx-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.ps-tx-label{font-size:13px;font-weight:700;color:#1A1A14}
+.ps-tx-reg{background:#F2EEF8;border-radius:5px;padding:2px 8px;font-size:10px;font-weight:600;color:#8A8A78}
+
+/* Search bar */
+.ps-search{
+  background:#F2EEF8;border-radius:12px;
+  padding:9px 12px;
+  display:flex;align-items:center;gap:8px;
+  margin-top:10px;
+  border:1.5px solid transparent;
+  transition:border-color 0.3s,background 0.3s;
+}
+.ps-search.active{border-color:#7C5CBF;background:#fff}
+.ps-search-icon{width:14px;height:14px;flex-shrink:0;color:#8A8A78}
+.ps-search-text{font-size:12px;color:#8A8A78;flex:1;white-space:nowrap;overflow:hidden;transition:color 0.2s}
+.ps-search-text.typing{color:#1A1A14;font-weight:500}
+.ps-scan-btn{width:28px;height:28px;background:#7C5CBF;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ps-scan-btn svg{width:13px;height:13px}
+
+/* Cart header */
+.ps-cart-hdr{display:flex;align-items:center;gap:6px;padding:10px 14px 6px;flex-shrink:0}
+.ps-cart-title{font-size:12px;font-weight:700;color:#1A1A14}
+.ps-cart-count{font-size:11px;color:#8A8A78;flex:1}
+.ps-cart-clear{font-size:11px;font-weight:600;color:#7C5CBF}
+
+/* Cart items */
+.ps-items{padding:0 10px;overflow-y:auto}
+.ps-item{
+  background:#fff;
+  border-radius:12px;
+  padding:10px 12px;
+  margin-bottom:7px;
+  display:grid;
+  grid-template-columns:36px 1fr auto;
+  gap:10px;
+  align-items:center;
+  transform:translateX(110%);
+  opacity:0;
+  transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1),opacity 0.3s ease;
+}
+.ps-item.visible{transform:translateX(0);opacity:1}
+.ps-item-img{
+  width:36px;height:36px;border-radius:10px;
+  background:#F2EEF8;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.ps-item-body{min-width:0}
+.ps-item-name{font-size:11px;font-weight:600;color:#1A1A14;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps-item-meta{font-size:10px;color:#8A8A78;margin-top:1px;white-space:nowrap}
+.ps-low-badge{background:#FFF3E0;color:#E65100;font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;margin-top:4px;display:inline-block}
+.ps-item-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+.ps-item-price{font-size:12px;font-weight:700;color:#6B3FA0;white-space:nowrap}
+.ps-item-controls{display:flex;align-items:center;gap:5px}
+.ps-ctrl{
+  width:20px;height:20px;background:#F2EEF8;border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:#1A1A14;cursor:pointer;flex-shrink:0;
+  line-height:1;font-weight:400;
+}
+.ps-ctrl-n{font-size:11px;font-weight:700;color:#1A1A14;width:14px;text-align:center}
+
+/* Footer */
+.ps-footer-area{background:#fff;border-top:1px solid rgba(0,0,0,0.05);padding:10px 14px 12px;flex-shrink:0}
+.ps-subtotal-row{display:flex;justify-content:space-between;font-size:11px;color:#8A8A78;margin-bottom:4px}
+.ps-total-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:11px}
+.ps-total-lbl{font-size:13px;font-weight:700;color:#1A1A14}
+.ps-total-amt{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700;color:#6B3FA0;transition:all 0.3s;font-style:italic}
+.ps-complete-btn{
+  background:linear-gradient(135deg,#6B3FA0,#9B6FD0);
+  border:none;border-radius:14px;width:100%;
+  padding:12px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;transition:transform 0.15s,opacity 0.15s;
+  gap:8px;
+}
+.ps-complete-btn:hover{opacity:0.92}
+.ps-complete-btn-icon{width:18px;height:18px;flex-shrink:0}
+.ps-complete-label{font-size:12px;font-weight:700;color:#fff;letter-spacing:0.5px;text-transform:uppercase;white-space:nowrap}
+.ps-complete-amount{font-size:13px;font-weight:700;color:rgba(255,255,255,0.9);font-family:'DM Mono',monospace;white-space:nowrap;background:rgba(255,255,255,0.15);padding:3px 8px;border-radius:6px}
+
+/* Success */
+.ps-success{
+  display:none;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:28px 16px;text-align:center;
+  flex:1;
+}
+.ps-success.show{display:flex;animation:fadeInScale 0.4s ease}
+.ps-success-ring{width:56px;height:56px;background:linear-gradient(135deg,#6B3FA0,#9B6FD0);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:12px;box-shadow:0 8px 20px rgba(107,63,160,0.35)}
+.ps-success-ring svg{width:26px;height:26px}
+.ps-success-title{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:600;color:#1A1A14;margin-bottom:3px}
+.ps-success-sub{font-size:11px;color:#8A8A78;margin-bottom:14px}
+.ps-receipt{background:#fff;border-radius:10px;width:100%;padding:11px 12px;text-align:left;margin-bottom:14px;border:1px solid rgba(0,0,0,0.06)}
+.ps-receipt-row{display:flex;justify-content:space-between;font-size:10.5px;color:#4A4A3A;padding:3px 0;border-bottom:1px solid rgba(0,0,0,0.05)}
+.ps-receipt-row:last-child{border-bottom:none;font-weight:700;color:#1A1A14;padding-top:6px;margin-top:3px}
+.ps-new-btn{background:linear-gradient(135deg,#6B3FA0,#9B6FD0);color:#fff;border:none;border-radius:10px;padding:10px 24px;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* Bottom nav */
+.ps-bottom-nav{background:#fff;padding:8px 0 10px;display:flex;border-top:1px solid rgba(0,0,0,0.06);flex-shrink:0}
+.ps-nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px;font-size:8px;font-weight:600;color:#8A8A78;cursor:pointer;letter-spacing:0.3px}
+.ps-nav-item.active{color:#6B3FA0}
+.ps-nav-item svg{width:17px;height:17px}
+.ps-footer-area{padding:10px 14px 12px}
+
+/* SEGMENTS */
+.segments-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.seg-card{background:var(--cream);border:1px solid var(--border);border-radius:var(--r);padding:20px;transition:all 0.15s;cursor:pointer}
+.seg-card:hover{border-color:var(--green);background:#f0f9f4;transform:translateY(-2px)}
+.seg-emoji{font-size:24px;margin-bottom:10px;display:block}
+.seg-title{font-family:'Fraunces',serif;font-size:1rem;font-weight:600;margin-bottom:6px}
+.seg-desc{font-size:13px;color:var(--ink2);line-height:1.6}
+.seg-tag{display:inline-block;font-size:10px;font-weight:600;background:var(--green-xl);color:var(--green);padding:2px 8px;border-radius:99px;margin-top:10px}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.feat-card{background:var(--cream);border:1px solid var(--border);border-radius:var(--r);padding:28px 24px;transition:all 0.15s}
+.feat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.feat-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
+.feat-card p{font-size:14px;color:var(--ink2);line-height:1.65;margin-top:8px}
+.feat-tag{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:99px;margin-top:10px}
+
+/* HOW IT WORKS */
+.how-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.how-grid::before{content:'';position:absolute;top:28px;left:12.5%;right:12.5%;height:1px;background:var(--border);z-index:0}
+.how-step{text-align:center;padding:0 16px;position:relative;z-index:1}
+.step-num{width:56px;height:56px;border-radius:50%;background:var(--cream);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:1.1rem;font-weight:600;color:var(--green);margin:0 auto 16px}
+.how-step p{font-size:13px;color:var(--ink2);margin-top:6px}
+
+/* PRICING */
+.pricing-section{background:var(--cream)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:900px;margin:0 auto}
+.price-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:28px 24px;position:relative}
+.price-card.featured{border:2px solid var(--green);background:var(--cream)}
+.price-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-size:11px;font-weight:600;padding:3px 14px;border-radius:99px;white-space:nowrap}
+.price-name{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600;margin-bottom:4px}
+.price-who{font-size:13px;color:var(--ink3);margin-bottom:16px}
+.price-amt{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:600;color:var(--ink);line-height:1}
+.price-amt span{font-size:14px;font-family:'DM Sans',sans-serif;font-weight:400;color:var(--ink3)}
+.price-annual{font-size:11px;color:var(--ink3);margin-top:3px;margin-bottom:20px}
+.price-divider{border:none;border-top:1px solid var(--border);margin:16px 0}
+.price-feat{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--ink2);margin-bottom:9px}
+.pf-yes{color:var(--green);font-weight:700;flex-shrink:0}
+.pf-no{color:var(--ink3);opacity:0.4;flex-shrink:0}
+.price-cta{width:100%;padding:12px;border-radius:var(--rs);font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:20px;border:1.5px solid var(--border2);background:none;color:var(--ink);transition:all 0.15s}
+.price-cta:hover{background:var(--paper);border-color:var(--green)}
+.price-cta.primary{background:var(--green);color:#fff;border-color:transparent}
+.price-cta.primary:hover{background:#245A40}
+.trial-note{text-align:center;margin-top:20px;font-size:13px;color:var(--ink3)}
+.trial-note strong{color:var(--ink2)}
+
+/* TESTIMONIALS */
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.testi-card{background:var(--cream);border:1px solid var(--border);border-radius:var(--r);padding:24px}
+.testi-stars{color:var(--amber);font-size:14px;margin-bottom:12px}
+.testi-text{font-size:14px;line-height:1.7;color:var(--ink);margin-bottom:16px;font-style:italic}
+.testi-text::before{content:'"';font-family:'Fraunces',serif;font-size:1.4rem;color:var(--green);line-height:0;vertical-align:-6px}
+.testi-by{display:flex;align-items:center;gap:10px}
+.testi-avatar{width:36px;height:36px;border-radius:50%;background:var(--green-xl);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:13px;font-weight:600;color:var(--green);flex-shrink:0}
+.testi-name{font-size:13px;font-weight:600}
+.testi-shop{font-size:12px;color:var(--ink3)}
+
+/* FAQ */
+.faq-list{max-width:680px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--border);padding:20px 0}
+.faq-q{font-weight:600;font-size:1rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-q .faq-icon{font-size:20px;color:var(--ink3);flex-shrink:0;transition:transform 0.2s}
+.faq-q.open .faq-icon{transform:rotate(45deg)}
+.faq-a{font-size:14px;color:var(--ink2);line-height:1.7;margin-top:10px;display:none}
+.faq-a.show{display:block}
+
+/* CTA SECTION */
+.cta-section{background:var(--green);padding:80px 0;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:-80px;right:-60px;width:300px;height:300px;background:rgba(255,255,255,0.05);border-radius:50%;pointer-events:none}
+.cta-section h2{color:#fff;margin-bottom:12px}
+.cta-section p{color:rgba(255,255,255,0.7);font-size:1.1rem;margin-bottom:32px}
+.btn-white{background:#fff;color:var(--green);padding:14px 32px;border-radius:var(--rs);font-size:15px;font-weight:600;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all 0.15s}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,0.15)}
+.cta-note{font-size:12px;color:rgba(255,255,255,0.5);margin-top:14px}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,255,255,0.6);padding:48px 0 32px}
+.footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:8px;letter-spacing:-0.02em}
+.footer-brand span{color:var(--amber)}
+.footer-tagline{font-size:13px;line-height:1.6}
+.footer-col h4{font-size:13px;font-weight:600;color:rgba(255,255,255,0.85);margin-bottom:12px}
+.footer-col a{display:block;font-size:13px;margin-bottom:7px;transition:color 0.12s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.footer-bottom span{color:rgba(255,255,255,0.35)}
+
+@media(max-width:900px){
+  .hero-inner,.pos-inner{grid-template-columns:1fr}
+  .phone-wrap{order:-1}
+  .features-grid,.pricing-grid,.testimonials-grid,.segments-grid{grid-template-columns:1fr 1fr}
+  .how-grid{grid-template-columns:1fr 1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .hero-demo{max-width:480px;margin:0 auto}
+}
+@media(max-width:600px){
+  .features-grid,.pricing-grid,.testimonials-grid,.segments-grid,.how-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .footer-inner{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Bharat<span>saless</span></div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#pos-demo">POS demo</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="#pricing" class="nav-cta">Start free trial</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">🌿 Made for Indian retail</div>
+        <h1>Your shop, <em>always in control</em></h1>
+        <p class="hero-sub">Inventory, POS, Vendor Management, and Catalogue — built for kirana stores, food carts, cosmetic shops, and every Indian retail business in between.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">
+            Start 14-day free trial
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <button class="btn-ghost" onclick="document.getElementById('pos-demo').scrollIntoView({behavior:'smooth'})">Watch POS demo ↓</button>
+        </div>
+        <p class="hero-note">No credit card needed · Works offline · Setup in 5 minutes</p>
+      </div>
+
+      <!-- LIVE DEMO -->
+      <div>
+        <p style="font-size:12px;color:var(--ink3);text-align:center;margin-bottom:8px;font-weight:500">↓ Try the live POS — type a product name</p>
+        <div class="hero-demo">
+          <div class="demo-bar">
+            <div class="demo-dot"></div><div class="demo-dot"></div><div class="demo-dot"></div>
+            <span class="demo-title">Bharatsaless — POS</span>
+          </div>
+          <div class="demo-body">
+            <div class="demo-search-row">
+              <div class="demo-inp-wrap">
+                <input class="demo-inp" id="demo-input" placeholder="Type: butter, salt, rice, dal…" oninput="demoSearch(this.value)" onkeydown="if(event.key==='Enter'&&demoSugs.length>0)demoAdd(demoSugs[0])"/>
+                <div id="demo-suggestions" class="sugg-box" style="display:none"></div>
+              </div>
+              <button class="demo-add-btn" onclick="demoAddFirst()">Add</button>
+            </div>
+            <div class="demo-cart" id="demo-cart">
+              <div class="cart-empty-msg" id="demo-empty"><span class="icon">🛒</span>Type a product name above to add it</div>
+            </div>
+            <div id="demo-footer" style="display:none">
+              <div class="demo-total">
+                <span class="total-lbl">Total payable</span>
+                <span class="total-amt" id="demo-total">₹0</span>
+              </div>
+              <div class="pay-btns">
+                <button class="pay-btn pay-upi" onclick="demoCheckout('upi')">Pay via UPI</button>
+                <button class="pay-btn pay-cash" onclick="demoCheckout('cash')">Cash</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS BAR -->
+<div class="logos-bar">
+  <div class="container">
+    <div class="logos-inner">
+      <div class="logo-item"><span>🛒</span>Kirana stores</div>
+      <div class="logo-item"><span>💄</span>Cosmetics & pharma</div>
+      <div class="logo-item"><span>👗</span>Garment shops</div>
+      <div class="logo-item"><span>🥩</span>Meat & dairy</div>
+      <div class="logo-item"><span>🏪</span>Multi-store chains</div>
+      <div class="logo-item"><span>🌾</span>Grains & agri</div>
+    </div>
+  </div>
+</div>
+
+<!-- ANIMATED PHONE POS SECTION -->
+<section class="pos-section" id="pos-demo">
+  <div class="container">
+    <div class="pos-inner">
+      <div class="pos-text fade-up">
+        <span class="eyebrow" style="color:rgba(255,255,255,0.5)">POS in your pocket</span>
+        <h2>Sell anything, <em>anywhere</em></h2>
+        <p>Open Bharatsaless on your phone. Search a product or tap a catalogue item. The cart builds in seconds. One tap to collect payment — cash or UPI. The sale is recorded, stock is deducted, vendor ledger updates, reports refresh instantly.</p>
+        <div class="pos-feature-list">
+          <div class="pos-feat"><div class="pos-feat-dot"></div>Barcode scanner support — plug in any USB scanner</div>
+          <div class="pos-feat"><div class="pos-feat-dot"></div>Loose items sold by weight — rice, dal, oil</div>
+          <div class="pos-feat"><div class="pos-feat-dot"></div>UPI QR code generated automatically</div>
+          <div class="pos-feat"><div class="pos-feat-dot"></div>Works without internet — syncs when back online</div>
+          <div class="pos-feat"><div class="pos-feat-dot"></div>FEFO deduction — nearest-expiry stock sells first</div>
+        </div>
+      </div>
+
+      <!-- ANIMATED PHONE MOCKUP -->
+      <div class="phone-wrap fade-up">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+
+            <!-- Header -->
+            <div class="ps-header">
+              <div class="ps-brand">
+                <div class="ps-brand-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 3H8l-2 4h12z"/></svg>
+                </div>
+                <span class="ps-brand-name">Bharatsaless</span>
+                <div class="ps-brand-bell">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px">
+                <span class="ps-tx-label">New Transaction</span>
+                <span class="ps-tx-reg">REGISTER #04</span>
+              </div>
+              <!-- Search bar -->
+              <div class="ps-search" id="ps-search">
+                <svg class="ps-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <span class="ps-search-text" id="ps-search-text">Scan or search items...</span>
+                <div class="ps-scan-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2"/><line x1="7" y1="9" x2="7" y2="15"/><line x1="10" y1="7" x2="10" y2="17"/><line x1="13" y1="9" x2="13" y2="15"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cart area -->
+            <div id="ps-main">
+              <div class="ps-cart-hdr">
+                <span class="ps-cart-title">Current Cart</span>
+                <span class="ps-cart-count" id="ps-count">(0 items)</span>
+                <span class="ps-cart-clear" id="ps-clear-btn" style="display:none">Clear All</span>
+              </div>
+              <div class="ps-items" id="ps-items"></div>
+
+              <!-- Footer totals -->
+              <div id="ps-footer-area" style="display:none">
+                <div class="ps-footer-area">
+                  <div class="ps-subtotal-row">
+                    <span>Subtotal</span>
+                    <span id="ps-subtotal">₹0</span>
+                  </div>
+                  <div class="ps-total-row">
+                    <span class="ps-total-lbl">Total</span>
+                    <span class="ps-total-amt" id="ps-total">₹0</span>
+                  </div>
+                  <button class="ps-complete-btn" id="ps-complete-btn">
+                    <svg class="ps-complete-btn-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                    <span class="ps-complete-label">Complete Sale</span>
+                    <span class="ps-complete-amount" id="ps-pay-amt">Pay ₹0</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Success screen -->
+            <div class="ps-success" id="ps-success">
+              <div class="ps-success-ring">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="ps-success-title">Sale Complete!</div>
+              <div class="ps-success-sub">Stock updated · Receipt ready</div>
+              <div class="ps-receipt" id="ps-receipt"></div>
+              <button class="ps-new-btn" onclick="phoneReset()">New Sale →</button>
+            </div>
+
+            <!-- Bottom nav -->
+            <div class="ps-bottom-nav">
+              <div class="ps-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                DASHBOARD
+              </div>
+              <div class="ps-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 3H8l-2 4h12z"/></svg>
+                INVENTORY
+              </div>
+              <div class="ps-nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#6B3FA0" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                SELL
+                <div class="ps-nav-dot"></div>
+              </div>
+              <div class="ps-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+                ORDERS
+              </div>
+            </div>
+
+          </div><!-- phone-screen -->
+        </div><!-- phone -->
+      </div><!-- phone-wrap -->
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section class="section" id="segments">
+  <div class="container">
+    <div class="section-intro fade-up">
+      <span class="eyebrow">Who it's for</span>
+      <h2>Built for every kind of Indian shop</h2>
+      <p>Whether you run a kirana, a food cart, a cosmetics shop, or a garment store — Bharatsaless adapts to your business type automatically.</p>
+    </div>
+    <div class="segments-grid">
+      <div class="seg-card fade-up"><span class="seg-emoji">🛒</span><div class="seg-title">Kirana & Grocery</div><div class="seg-desc">Track loose items by weight, manage FEFO expiry, sell everything from dal to detergent on one POS screen.</div><span class="seg-tag">Expiry tracking</span></div>
+      <div class="seg-card fade-up"><span class="seg-emoji">💄</span><div class="seg-title">Cosmetics & Pharma</div><div class="seg-desc">Batch-level expiry alerts, damage/theft logs, margin tracking per product — never sell expired stock again.</div><span class="seg-tag">Batch tracking</span></div>
+      <div class="seg-card fade-up"><span class="seg-emoji">👗</span><div class="seg-title">Garment & Fashion</div><div class="seg-desc">Manage hundreds of SKUs, track stock by category, record daily sales and see which styles move fastest.</div><span class="seg-tag">Multi-SKU</span></div>
+      <div class="seg-card fade-up"><span class="seg-emoji">🏪</span><div class="seg-title">Multi-store Chains</div><div class="seg-desc">One dashboard for all your locations. Combined revenue, stock transfers, cross-store performance.</div><span class="seg-tag">Chain plan</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features" style="background:var(--cream)">
+  <div class="container">
+    <div class="section-intro fade-up">
+      <span class="eyebrow">Features</span>
+      <h2>Everything your shop needs, nothing it doesn't</h2>
+      <p>Designed by talking to 200+ shopkeepers. Every feature solves a real problem.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card fade-up"><div class="feat-icon" style="background:#EBF5EF">📦</div><h3>Smart inventory</h3><p>Track every product with batch-level detail. FEFO sorting ensures the nearest-expiry stock always sells first — automatically.</p><span class="feat-tag" style="background:#EBF5EF;color:var(--green)">FEFO tracking</span></div>
+      <div class="feat-card fade-up"><div class="feat-icon" style="background:#FEF3C7">🤝</div><h3>Vendor management</h3><p>Create purchase orders, share them via WhatsApp, and track every payment. Pay now or buy on credit — the vendor ledger updates automatically.</p><span class="feat-tag" style="background:#FEF3C7;color:var(--amber)">PO + Ledger</span></div>
+      <div class="feat-card fade-up"><div class="feat-icon" style="background:#EBF5EF">🍜</div><h3>Catalogue for food carts</h3><p>Food carts and cloud kitchens get a separate menu catalogue. POS reads directly from your menu — no inventory needed to start selling.</p><span class="feat-tag" style="background:#EBF5EF;color:var(--green)">Food cart ready</span></div>
+      <div class="feat-card fade-up"><div class="feat-icon" style="background:#FEF3C7">🖥️</div><h3>Offline-first POS</h3><p>Sell even when internet is down. Scan barcodes, weigh loose items, accept UPI or cash, print receipts. Fast enough for busy hours.</p><span class="feat-tag" style="background:#FEF3C7;color:var(--amber)">Works offline</span></div>
+      <div class="feat-card fade-up"><div class="feat-icon" style="background:#FFE8E8">⏰</div><h3>Expiry alerts</h3><p>Get notified 7 days before any product expires. See all expiring items in one view. Never write off stock again.</p><span class="feat-tag" style="background:#FFE8E8;color:var(--red)">Auto alerts</span></div>
+      <div class="feat-card fade-up"><div class="feat-icon" style="background:#EBF5EF">📊</div><h3>Sales reports</h3><p>Daily summary, top products, cash vs UPI breakdown, monthly trends. Know exactly how much you made and where you lost money.</p><span class="feat-tag" style="background:#EBF5EF;color:var(--green)">Real-time</span></div>
+      <div class="feat-card fade-up"><div class="feat-icon" style="background:#E0EDFF">📱</div><h3>Online orders</h3><p>Get a shareable ordering link for WhatsApp. Customers place orders, you accept from the app. No third-party commission.</p><span class="feat-tag" style="background:#E0EDFF;color:#1B5FAD">No commission</span></div>
+      <div class="feat-card fade-up"><div class="feat-icon" style="background:#EBF5EF">✅</div><h3>Stock audit</h3><p>Weekly stock take in 15 minutes. Walk your shop, count physically, Bharatsaless compares and flags every mismatch instantly.</p><span class="feat-tag" style="background:#EBF5EF;color:var(--green)">15 min audit</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-intro fade-up">
+      <span class="eyebrow">Getting started</span>
+      <h2>Up and running in 5 minutes</h2>
+      <p>No IT setup. No training needed. Available on web and Google Play. If you can use WhatsApp, you can use Bharatsaless.</p>
+    </div>
+    <div class="how-grid fade-up">
+      <div class="how-step"><div class="step-num">1</div><h3>Sign up free</h3><p>Enter your phone number, get OTP, done. No forms, no credit card.</p></div>
+      <div class="how-step"><div class="step-num">2</div><h3>Add your products</h3><p>Scan barcodes or type names. Camera reads expiry dates. 2 seconds per product.</p></div>
+      <div class="how-step"><div class="step-num">3</div><h3>Start selling</h3><p>Open POS, scan or search, collect payment. Every sale updates stock automatically.</p></div>
+      <div class="how-step"><div class="step-num">4</div><h3>Watch it grow</h3><p>Check reports daily. See what's selling, what's expiring, what needs reordering.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing-section" id="pricing">
+  <div class="container">
+    <div class="section-intro fade-up">
+      <span class="eyebrow">Pricing</span>
+      <h2>Less than your daily chai bill</h2>
+      <p>Pay annually and get 2 months free. Cancel any time — no lock-in, no hidden charges.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card fade-up">
+        <div class="price-name">Starter</div>
+        <div class="price-who">Single shop, just getting started</div>
+        <div class="price-amt">₹499 <span>/ month</span></div>
+        <div class="price-annual">₹4,990/year · save ₹1,000</div>
+        <hr class="price-divider"/>
+        <div class="price-feat"><span class="pf-yes">✓</span>Up to 200 products</div>
+        <div class="price-feat"><span class="pf-yes">✓</span>POS + barcode scanning</div>
+        <div class="price-feat"><span class="pf-yes">✓</span>Expiry + FEFO tracking</div>
+        <div class="price-feat"><span class="pf-yes">✓</span>Basic sales reports</div>
+        <div class="price-feat"><span class="pf-yes">✓</span>1 user account</div>
+        <div class="price-feat"><span class="pf-no">—</span>Online orders page</div>
+        <div class="price-feat"><span class="pf-no">—</span>WhatsApp daily alerts</div>
+        <div class="price-feat"><span class="pf-no">—</span>Multi-store</div>
+        <button class="price-cta">Start free trial</button>
+      </div>
+      <div class="price-card featured fade-up">
+        <div class="price-badge">Most popular</div>
+        <div class="price-name">Growth</div>
+        <div class="price-who">Established shop, growing fast</div>
+        <div class="price-amt">₹999 <span>/ month</span></div>
+        <div class="price-annual">₹9,990/year · save ₹2,000</div>
+        <hr class="price-divider"/>
+        <div class="price-feat"><span class="pf-yes">✓</span>Unlimited products</div>
+        <div class="price-feat"><span class="pf-yes">✓</span>Everything in Starter</div>
+        <div class="price-feat"><span class="pf-yes">✓</span>Online orders page</div>
+        <div class="price-feat"><span class="pf-yes">✓</span>WhatsApp daily summary</div>
+        <div class="price-feat"><span class="pf-yes">✓</span>3 user accounts</div>
+        <div class="price-feat"><span class="pf-yes">✓</span>Advanced reports + export</div>
+        <div class="price-feat"><span class="pf-yes">✓</span>UPI / Razorpay payments</div>
+        <div class="price-feat"><span class="pf-no">—</span>Multi-store dashboard</div>
+        <button class="price-cta primary">Start 14-day free trial</button>
+      </div>
+      <div class="price-card fade-up">
+        <div class="price-name">Chain</div>
+        <div class="price-who">2+ locations, serious business</div>
+        <div class="price-amt">₹2,499 <span>/ month</span></div>
+        <div class="price-annual">₹24,990/year · save ₹5,000</div>
+        <hr class="price-divider"/>
+        <div class="price-feat"><span class="pf-yes">✓</span>Up to 5 stores</div>
+        <div class="price-feat"><span class="pf-yes">✓</span>Everything in Growth</div>
+        <div class="price-feat"><span class="pf-yes">✓</span>Central multi-store dashboard</div>
+        <div class="price-feat"><span class="pf-yes">✓</span>Cross-store reports</div>
+        <div class="price-feat"><span class="pf-yes">✓</span>10 user accounts</div>
+        <div class="price-feat"><span class="pf-yes">✓</span>Custom branding</div>
+        <div class="price-feat"><span class="pf-yes">✓</span>Priority support</div>
+        <div class="price-feat"><span class="pf-yes">✓</span>Free onboarding call</div>
+        <button class="price-cta">Contact us</button>
+      </div>
+    </div>
+    <p class="trial-note fade-up">All plans include a <strong>14-day free trial</strong>. No credit card needed. Cancel any time.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div class="section-intro fade-up">
+      <span class="eyebrow">From shopkeepers</span>
+      <h2>Shops that switched to Bharatsaless</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Pehle roz subah stock count karte the. Ab Bharatsaless khud batata hai kya kam hai. Vendor payment bhi track hoti hai — bahut time bacha.</p>
+        <div class="testi-by"><div class="testi-avatar">RS</div><div><div class="testi-name">Ramesh Sharma</div><div class="testi-shop">Sharma General Store, Karol Bagh</div></div></div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">My cosmetics shop had a big problem with expired stock. The expiry alert feature alone saves me ₹3,000+ every month.</p>
+        <div class="testi-by"><div class="testi-avatar">PK</div><div><div class="testi-name">Priya Kapoor</div><div class="testi-shop">Glow Beauty Store, Lajpat Nagar</div></div></div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">I have 3 garment shops. The Chain plan lets me see all three from one screen. My accountant loves the export feature.</p>
+        <div class="testi-by"><div class="testi-avatar">MV</div><div><div class="testi-name">Mohan Verma</div><div class="testi-shop">Verma Fashion House, Chandni Chowk</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" style="background:var(--cream)">
+  <div class="container">
+    <div class="section-intro fade-up">
+      <span class="eyebrow">Questions</span>
+      <h2>Frequently asked</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item fade-up"><div class="faq-q" onclick="toggleFaq(this)">Does it work without internet? <span class="faq-icon">+</span></div><div class="faq-a">Yes. The POS works completely offline — you can scan products and record sales without an internet connection. Data syncs automatically when you're back online.</div></div>
+      <div class="faq-item fade-up"><div class="faq-q" onclick="toggleFaq(this)">Can I use it on my phone? <span class="faq-icon">+</span></div><div class="faq-a">Yes. Bharatsaless works on any device — phone, tablet, or computer. The mobile app is available on Google Play. The web app runs in any browser with no installation needed.</div></div>
+      <div class="faq-item fade-up"><div class="faq-q" onclick="toggleFaq(this)">What happens to my data if I cancel? <span class="faq-icon">+</span></div><div class="faq-a">Your data is yours. Before cancelling you can export everything as Excel/CSV. We keep your data for 90 days after cancellation in case you want to come back.</div></div>
+      <div class="faq-item fade-up"><div class="faq-q" onclick="toggleFaq(this)">Do I need a barcode scanner? <span class="faq-icon">+</span></div><div class="faq-a">No. You can type product names or tap catalogue items in the POS and it searches instantly. Camera barcode scanning is built into the mobile app. USB scanners also work plug-and-play.</div></div>
+      <div class="faq-item fade-up"><div class="faq-q" onclick="toggleFaq(this)">Is my shop's data safe? <span class="faq-icon">+</span></div><div class="faq-a">Your data is stored securely in encrypted databases hosted in India. We never share your data with anyone. Each shop only sees their own data.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Ready to take control of your shop?</h2>
+    <p>Join Indian shopkeepers who manage smarter with Bharatsaless — inventory, vendors, catalogue, and POS in one place.</p>
+    <button class="btn-white" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      Start free trial — no card needed
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+    <p class="cta-note">14 days free · Works on any device · Setup in 5 minutes</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Bharat<span>saless</span></div>
+        <div class="footer-tagline">Smart inventory and POS for every Indian retail shop. Kirana, garment, cosmetics, and more.</div>
+      </div>
+      <div class="footer-col"><h4>Product</h4><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#">Changelog</a></div>
+      <div class="footer-col"><h4>For shops</h4><a href="#">Kirana stores</a><a href="#">Food carts</a><a href="#">Cosmetics</a><a href="#">Garment shops</a></div>
+      <div class="footer-col"><h4>Support</h4><a href="#">WhatsApp support</a><a href="#">Help centre</a><a href="privacy-policy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Bharatsaless. Made with ❤️ in India 🇮🇳</span>
+      <span>For support: +91 98765 43210</span>
+    </div>
+  </div>
+</footer>
+
+<!-- UPI QR MODAL -->
+<div id="demo-upi-modal" style="display:none;position:fixed;inset:0;background:rgba(26,26,20,0.65);z-index:999;align-items:center;justify-content:center;backdrop-filter:blur(4px)">
+  <div style="background:#fff;border-radius:20px;padding:32px 28px;width:320px;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,0.25);position:relative;animation:fadeInScale 0.25s ease">
+    <button onclick="document.getElementById('demo-upi-modal').style.display='none'" style="position:absolute;top:14px;right:16px;background:none;border:none;font-size:20px;color:#8A8A78;cursor:pointer;line-height:1">×</button>
+    <div style="font-family:'Fraunces',serif;font-size:1.1rem;font-weight:600;color:#1A1A14;margin-bottom:4px">UPI Payment</div>
+    <p style="font-size:13px;color:#8A8A78;margin-bottom:16px">Ask customer to scan this QR code</p>
+    <div style="font-family:'DM Mono',monospace;font-size:2rem;font-weight:600;color:#1A1A14;line-height:1;margin-bottom:4px" id="demo-upi-amt">₹0</div>
+    <p style="font-size:12px;color:#8A8A78;margin-bottom:20px">Sharma Kirana · Bharatsaless Demo</p>
+    <!-- QR Code SVG -->
+    <div style="width:180px;height:180px;margin:0 auto 20px;border:1px solid #E8E5DD;border-radius:12px;padding:12px;background:#fff;display:flex;align-items:center;justify-content:center">
+      <svg width="156" height="156" viewBox="0 0 156 156" xmlns="http://www.w3.org/2000/svg">
+        <!-- UPI QR placeholder — realistic pattern -->
+        <!-- Top-left finder -->
+        <rect x="8" y="8" width="44" height="44" rx="4" fill="none" stroke="#1A1A14" stroke-width="4"/>
+        <rect x="18" y="18" width="24" height="24" rx="2" fill="#1A1A14"/>
+        <!-- Top-right finder -->
+        <rect x="104" y="8" width="44" height="44" rx="4" fill="none" stroke="#1A1A14" stroke-width="4"/>
+        <rect x="114" y="18" width="24" height="24" rx="2" fill="#1A1A14"/>
+        <!-- Bottom-left finder -->
+        <rect x="8" y="104" width="44" height="44" rx="4" fill="none" stroke="#1A1A14" stroke-width="4"/>
+        <rect x="18" y="114" width="24" height="24" rx="2" fill="#1A1A14"/>
+        <!-- Data modules — realistic dot pattern -->
+        <rect x="62" y="8" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="74" y="8" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="86" y="8" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="62" y="20" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="86" y="20" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="62" y="32" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="74" y="32" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="8" y="62" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="20" y="62" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="32" y="62" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="44" y="62" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="62" y="62" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="74" y="62" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="86" y="62" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="98" y="62" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="110" y="62" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="122" y="62" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="140" y="62" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="8" y="74" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="44" y="74" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="62" y="74" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="86" y="74" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="110" y="74" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="140" y="74" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="8" y="86" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="20" y="86" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="44" y="86" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="62" y="86" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="74" y="86" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="98" y="86" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="122" y="86" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="140" y="86" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="8" y="98" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="32" y="98" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="62" y="98" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="86" y="98" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="110" y="98" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="134" y="98" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="62" y="110" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="74" y="110" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="98" y="110" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="122" y="110" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="140" y="110" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="62" y="122" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="86" y="122" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="110" y="122" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="134" y="122" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="62" y="134" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="74" y="134" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="98" y="134" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="122" y="134" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <rect x="140" y="140" width="8" height="8" rx="1" fill="#1A1A14"/>
+        <!-- UPI logo centre -->
+        <rect x="66" y="66" width="24" height="24" rx="4" fill="#2D6A4F"/>
+        <text x="78" y="82" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="sans-serif">UPI</text>
+      </svg>
+    </div>
+    <div style="background:#EBF5EF;border-radius:10px;padding:10px 14px;font-size:12px;color:#2D6A4F;font-weight:500;margin-bottom:16px">
+      Waiting for payment confirmation…
+    </div>
+    <button onclick="demoConfirmUPI()" style="width:100%;background:#2D6A4F;color:#fff;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.15s" onmouseover="this.style.background='#245A40'" onmouseout="this.style.background='#2D6A4F'">
+      Payment received ✓
+    </button>
+    <button onclick="document.getElementById('demo-upi-modal').style.display='none'" style="width:100%;background:none;border:1.5px solid #E8E5DD;border-radius:10px;padding:11px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:8px;color:#4A4A3A">
+      Cancel
+    </button>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════
+   LIVE HERO DEMO (text-based POS)
+═══════════════════════════════════════ */
+const DEMO_PRODUCTS=[
+  {name:'Amul Butter 500g',price:275,emoji:'🧈'},
+  {name:'Tata Salt 1kg',price:28,emoji:'🧂'},
+  {name:'Parle-G Biscuits',price:10,emoji:'🍪'},
+  {name:'Amul Milk 500ml',price:28,emoji:'🥛'},
+  {name:'Maggi Noodles',price:14,emoji:'🍜'},
+  {name:'Basmati Rice',price:85,emoji:'🌾',unit:'kg'},
+  {name:'Moong Dal',price:120,emoji:'🫘',unit:'kg'},
+  {name:'Surf Excel 1kg',price:220,emoji:'🧴'},
+  {name:'Britannia Bread',price:45,emoji:'🍞'},
+  {name:'Groundnut Oil',price:160,emoji:'🫙',unit:'litre'},
+]
+let demoCart=[],demoSugs=[]
+function demoSearch(val){
+  const v=val.trim().toLowerCase()
+  const box=document.getElementById('demo-suggestions')
+  if(!v){box.style.display='none';demoSugs=[];return}
+  demoSugs=DEMO_PRODUCTS.filter(p=>p.name.toLowerCase().includes(v)).slice(0,4)
+  if(!demoSugs.length){box.style.display='none';return}
+  box.innerHTML=demoSugs.map(p=>`<div class="sugg-item" onclick="demoAdd(DEMO_PRODUCTS.find(x=>x.name==='${p.name}'))"><span class="sugg-name">${p.emoji} ${p.name}</span><span class="sugg-price">₹${p.price}${p.unit?'/'+p.unit:''}</span></div>`).join('')
+  box.style.display='block'
+}
+function demoAddFirst(){if(demoSugs.length>0)demoAdd(demoSugs[0])}
+function demoAdd(p){
+  if(!p)return
+  document.getElementById('demo-suggestions').style.display='none'
+  document.getElementById('demo-input').value=''
+  demoSugs=[]
+  const ex=demoCart.find(c=>c.name===p.name)
+  if(ex)ex.qty+=1;else demoCart.push({...p,qty:1})
+  demoRender()
+  document.getElementById('demo-input').focus()
+}
+function demoQty(name,d){
+  const item=demoCart.find(c=>c.name===name)
+  if(!item)return
+  item.qty+=d
+  if(item.qty<=0)demoCart=demoCart.filter(c=>c.name!==name)
+  demoRender()
+}
+function demoRender(){
+  const cartEl=document.getElementById('demo-cart')
+  const emptyEl=document.getElementById('demo-empty')
+  const footerEl=document.getElementById('demo-footer')
+  const totalEl=document.getElementById('demo-total')
+  if(!demoCart.length){
+    emptyEl.style.display='block'
+    footerEl.style.display='none'
+    cartEl.innerHTML=''
+    cartEl.appendChild(emptyEl)
+    return
+  }
+  emptyEl.style.display='none'
+  footerEl.style.display='block'
+  let total=0
+  cartEl.innerHTML=demoCart.map(item=>{
+    const line=item.price*item.qty;total+=line
+    return`<div class="cart-item"><span style="font-size:16px">${item.emoji}</span><span class="ci-name">${item.name}</span><span class="ci-price">₹${item.price}${item.unit?'/'+item.unit:''}</span><div class="ci-qty"><button class="ci-btn" onclick="demoQty('${item.name}',-1)">−</button><span class="ci-n">${item.qty}</span><button class="ci-btn" onclick="demoQty('${item.name}',1)">+</button></div><span class="ci-price" style="font-weight:600;width:48px;text-align:right">₹${line}</span><button class="ci-rm" onclick="demoQty('${item.name}',-99)">×</button></div>`
+  }).join('')
+  totalEl.textContent='₹'+total
+}
+function demoCheckout(method){
+  const total=demoCart.reduce((s,c)=>s+c.price*c.qty,0)
+  if(method==='upi'){
+    // Show UPI QR modal
+    document.getElementById('demo-upi-amt').textContent='₹'+total
+    document.getElementById('demo-upi-modal').style.display='flex'
+  } else {
+    demoShowSuccess(total,'Cash')
+  }
+}
+function demoConfirmUPI(){
+  document.getElementById('demo-upi-modal').style.display='none'
+  const total=demoCart.reduce((s,c)=>s+c.price*c.qty,0)
+  demoShowSuccess(total,'UPI')
+}
+function demoShowSuccess(total,method){
+  document.getElementById('demo-footer').style.display='none'
+  document.getElementById('demo-cart').innerHTML=`<div class="sale-success"><div class="success-ring"><svg viewBox="0 0 24 24" fill="none" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="success-title">Sale recorded! ₹${total}</div><div class="success-sub">${method} · Stock updated · FEFO applied</div><button class="new-sale-btn" onclick="demoReset()">New sale →</button></div>`
+}
+function demoReset(){
+  // Full clean slate
+  demoCart=[]
+  demoSugs=[]
+  document.getElementById('demo-input').value=''
+  document.getElementById('demo-suggestions').style.display='none'
+  document.getElementById('demo-footer').style.display='none'
+  document.getElementById('demo-upi-modal').style.display='none'
+  // Rebuild cart to empty state
+  const cartEl=document.getElementById('demo-cart')
+  cartEl.innerHTML=''
+  const empty=document.getElementById('demo-empty')
+  cartEl.appendChild(empty)
+  empty.style.display='block'
+  document.getElementById('demo-input').focus()
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.demo-inp-wrap'))document.getElementById('demo-suggestions').style.display='none'})
+
+/* ═══════════════════════════════════════
+   ANIMATED PHONE POS DEMO
+═══════════════════════════════════════ */
+const PHONE_PRODUCTS=[
+  {name:'Organic Fuji Apples',meta:'2.4 kg × ₹3.50',price:840,emoji:'🍎',lowStock:false},
+  {name:'Artisan Sourdough',meta:'1 unit × ₹550',price:550,emoji:'🍞',lowStock:false},
+  {name:'Unsweetened Almond Milk',meta:'1 unit × ₹425',price:425,emoji:'🥛',lowStock:true},
+]
+
+let phoneState='idle' // idle | animating | done
+let phoneAnimTimer=null
+
+function runPhoneAnimation(){
+  if(phoneState==='animating')return
+  phoneState='animating'
+  const items=document.getElementById('ps-items')
+  const footerArea=document.getElementById('ps-footer-area')
+  const countEl=document.getElementById('ps-count')
+  const clearBtn=document.getElementById('ps-clear-btn')
+  const searchEl=document.getElementById('ps-search')
+  const searchText=document.getElementById('ps-search-text')
+  const totalEl=document.getElementById('ps-total')
+  const subtotalEl=document.getElementById('ps-subtotal')
+  const payAmtEl=document.getElementById('ps-pay-amt')
+  const completeBtn=document.getElementById('ps-complete-btn')
+
+  // Reset
+  items.innerHTML=''
+  footerArea.style.display='none'
+  countEl.textContent='(0 items)'
+  clearBtn.style.display='none'
+  totalEl.textContent='₹0'
+  subtotalEl.textContent='₹0'
+  payAmtEl.textContent='Pay ₹0'
+
+  let runningTotal=0
+  let added=0
+
+  // Animate typing in search
+  setTimeout(()=>{
+    searchEl.classList.add('active')
+    const words=['Apples','Sour','Almond...']
+    let wi=0
+    function typeNext(){
+      if(wi>=words.length)return
+      searchText.classList.add('typing')
+      searchText.textContent=words[wi]
+      wi++
+      // Add item
+      setTimeout(()=>{
+        searchText.textContent='Scan or search items...'
+        searchText.classList.remove('typing')
+        const p=PHONE_PRODUCTS[wi-1]
+        if(!p)return
+        runningTotal+=p.price
+        added++
+        countEl.textContent=`(${added} item${added>1?'s':''})`
+        clearBtn.style.display='block'
+
+        const div=document.createElement('div')
+        div.className='ps-item'
+        div.innerHTML=`
+          <div class="ps-item-img">${p.emoji}</div>
+          <div class="ps-item-body">
+            <div class="ps-item-name">${p.name}</div>
+            <div class="ps-item-meta">${p.meta}</div>
+            ${p.lowStock?'<span class="ps-low-badge">LOW STOCK</span>':''}
+          </div>
+          <div class="ps-item-right">
+            <div class="ps-item-price">₹${(p.price/100).toFixed(2)}</div>
+            <div class="ps-item-controls">
+              <div class="ps-ctrl">−</div>
+              <div class="ps-ctrl-n">1</div>
+              <div class="ps-ctrl">+</div>
+            </div>
+          </div>`
+        items.appendChild(div)
+
+        footerArea.style.display='block'
+        const sub=(runningTotal/100).toFixed(2)
+        const tax=(runningTotal*0.08/100).toFixed(2)
+        const tot=((runningTotal/100)+(runningTotal*0.08/100)).toFixed(2)
+        subtotalEl.textContent='₹'+sub
+        totalEl.textContent='₹'+tot
+        payAmtEl.textContent='Pay ₹'+tot
+
+        // Trigger slide-in animation
+        requestAnimationFrame(()=>requestAnimationFrame(()=>div.classList.add('visible')))
+
+        if(wi<PHONE_PRODUCTS.length){
+          setTimeout(typeNext, 900)
+        } else {
+          // Flash complete button then show success
+          setTimeout(()=>{
+            completeBtn.style.transform='scale(0.97)'
+            completeBtn.style.background='linear-gradient(135deg,#5a2d8a,#7a4fae)'
+            setTimeout(()=>{
+              completeBtn.style.transform=''
+              completeBtn.style.background=''
+              showPhoneSuccess(tot)
+            },300)
+          },1000)
+        }
+      },600)
+    }
+    setTimeout(typeNext,400)
+  },500)
+}
+
+function showPhoneSuccess(total){
+  document.getElementById('ps-main').style.display='none'
+  const successEl=document.getElementById('ps-success')
+  successEl.classList.add('show')
+  document.getElementById('ps-receipt').innerHTML=
+    PHONE_PRODUCTS.map(p=>`<div class="ps-receipt-row"><span>${p.name}</span><span>₹${(p.price/100).toFixed(2)}</span></div>`).join('')+
+    `<div class="ps-receipt-row"><span>Total paid</span><span>₹${total}</span></div>`
+
+  // Restart after 4 seconds
+  phoneAnimTimer=setTimeout(phoneReset,4000)
+}
+
+function phoneReset(){
+  clearTimeout(phoneAnimTimer)
+  phoneState='idle'
+  document.getElementById('ps-main').style.display='block'
+  const successEl=document.getElementById('ps-success')
+  successEl.classList.remove('show')
+  runPhoneAnimation()
+}
+
+/* ═══════════════════════════════════════
+   INTERSECTION OBSERVER — start phone anim when visible
+═══════════════════════════════════════ */
+const phoneSection=document.getElementById('pos-demo')
+let phoneStarted=false
+const phoneObs=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting&&!phoneStarted){
+    phoneStarted=true
+    setTimeout(runPhoneAnimation,600)
+  }
+},{threshold:0.3})
+phoneObs.observe(phoneSection)
+
+/* ═══════════════════════════════════════
+   FAQ TOGGLE
+═══════════════════════════════════════ */
+function toggleFaq(el){
+  el.classList.toggle('open')
+  el.nextElementSibling.classList.toggle('show')
+}
+
+/* ═══════════════════════════════════════
+   SCROLL ANIMATIONS
+═══════════════════════════════════════ */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})
+},{threshold:0.1})
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el))
+</script>
+</body>
+</html>
